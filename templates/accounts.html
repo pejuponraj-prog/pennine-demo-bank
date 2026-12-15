@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Accounts Overview - Pennine Demo Bank{% endblock %}
+{% block content %}
+<h1>Accounts Overview</h1>
+<table data-test="accounts-table">
+  <thead><tr><th>Account number</th><th>Type</th><th>Balance</th><th></th></tr></thead>
+  <tbody>
+  {% for a in accounts %}
+    <tr data-test="account-row">
+      <td data-test="account-number">{{ a.account_number }}</td>
+      <td data-test="account-type">{{ a.account_type }}</td>
+      <td data-test="account-balance-{{ a.account_number }}">{{ a.balance_pence | money }}</td>
+      <td><a href="{{ url_for('history', account_id=a.id) }}" data-test="history-link-{{ a.account_number }}">History</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr><th colspan="2">Total</th><th data-test="total-balance">{{ total | money }}</th><th></th></tr></tfoot>
+</table>
+{% endblock %}

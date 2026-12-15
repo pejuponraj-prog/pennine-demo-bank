@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Transaction History - Pennine Demo Bank{% endblock %}
+{% block content %}
+<h1>Transaction History</h1>
+<p>Account <strong data-test="history-account-number">{{ account.account_number }}</strong> ({{ account.account_type }})</p>
+<table data-test="transactions-table">
+  <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Balance</th></tr></thead>
+  <tbody>
+  {% for t in transactions %}
+    <tr data-test="transaction-row">
+      <td data-test="txn-date">{{ t.created_at }}</td>
+      <td data-test="txn-description">{{ t.description }}</td>
+      <td data-test="txn-amount">{{ t.amount_pence | money }}</td>
+      <td data-test="txn-balance">{{ t.balance_after_pence | money }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p><a href="{{ url_for('accounts') }}" data-test="back-to-accounts">Back to accounts</a></p>
+{% endblock %}

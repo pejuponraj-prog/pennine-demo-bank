@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Transfer Funds - Pennine Demo Bank{% endblock %}
+{% block content %}
+<h1>Transfer Funds</h1>
+{% if error %}<div class="error" data-test="transfer-error">{{ error }}</div>{% endif %}
+{% if success %}<div class="success" data-test="transfer-success">{{ success }}</div>{% endif %}
+<form method="post">
+  <label for="from_account">From account</label>
+  <select id="from_account" name="from_account" data-test="from-account">
+    {% for a in accounts %}<option value="{{ a.id }}">{{ a.account_number }} ({{ a.account_type }}) - {{ a.balance_pence | money }}</option>{% endfor %}
+  </select>
+  <label for="to_account">To account</label>
+  <select id="to_account" name="to_account" data-test="to-account">
+    {% for a in accounts %}<option value="{{ a.id }}">{{ a.account_number }} ({{ a.account_type }}) - {{ a.balance_pence | money }}</option>{% endfor %}
+  </select>
+  <label for="amount">Amount (£)</label>
+  <input id="amount" name="amount" placeholder="0.00" data-test="amount">
+  <br>
+  <button type="submit" data-test="transfer-button">Transfer</button>
+</form>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Pennine Demo Bank{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+    header { background: #1f4e79; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: #fff; margin-left: 16px; text-decoration: none; }
+    main { max-width: 760px; margin: 28px auto; background: #fff; padding: 24px 32px; border-radius: 6px; }
+    h1 { margin-top: 0; font-size: 24px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select { padding: 8px; width: 280px; margin-top: 4px; }
+    button { margin-top: 18px; padding: 9px 22px; background: #1f4e79; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+    .error { background: #fde2e2; color: #a40000; padding: 10px; border-radius: 4px; margin: 10px 0; }
+    .success { background: #e2f6e4; color: #1d6b28; padding: 10px; border-radius: 4px; margin: 10px 0; }
+    .note { color: #777; font-size: 12px; text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong data-test="bank-name">Pennine Demo Bank</strong>
+    {% if customer %}
+    <nav>
+      <span data-test="welcome-text">Welcome, {{ customer.full_name }}</span>
+      <a href="{{ url_for('accounts') }}" data-test="nav-accounts">Accounts</a>
+      <a href="{{ url_for('transfer') }}" data-test="nav-transfer">Transfer</a>
+      <a href="{{ url_for('logout') }}" data-test="nav-logout">Log out</a>
+    </nav>
+    {% endif %}
+  </header>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% for m in messages %}<div class="success" data-test="flash-message">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <p class="note">Practice application for software testing. Fictional bank &mdash; not a real service.</p>
+</body>
+</html>

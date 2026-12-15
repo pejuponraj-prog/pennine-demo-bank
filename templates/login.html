@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Log in - Pennine Demo Bank{% endblock %}
+{% block content %}
+<h1>Customer Login</h1>
+{% if error %}<div class="error" data-test="login-error">{{ error }}</div>{% endif %}
+<form method="post">
+  <label for="username">Username</label>
+  <input id="username" name="username" placeholder="Username" data-test="username">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" placeholder="Password" data-test="password">
+  <br>
+  <button type="submit" data-test="login-button">Log In</button>
+</form>
+<p>New customer? <a href="{{ url_for('register') }}" data-test="register-link">Register here</a></p>
+{% endblock %}
